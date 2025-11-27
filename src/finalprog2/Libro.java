@@ -8,6 +8,7 @@ public class Libro {
     private Integer stock;
 
     public Libro() {
+        
     }
 
     public Libro(String titulo, String codigoISBN, Double precio, Integer stock) {
@@ -50,4 +51,12 @@ public class Libro {
         this.stock = stock;
     }
 
+    // METHODS
+    public Boolean contieneStock(){
+        return this.stock > 0;
+    }
+    
+    public void decrementarStock(){
+        this.stock--;
+    }
 }

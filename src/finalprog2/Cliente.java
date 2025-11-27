@@ -49,7 +49,7 @@ public class Cliente {
 
     // METHODS
     public void agregarCompra(Libro libro){
-        this.historialCompras.add(libro);
+        historialCompras.add(libro);
     }
     
     

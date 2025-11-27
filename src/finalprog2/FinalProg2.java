@@ -15,9 +15,10 @@ public class FinalProg2 {
         libreria.agregarCliente(anaLopez);
         libreria.agregarLibro(libro1);
         anaLopez.agregarCompra(libro1);
+        libro1.decrementarStock();
         
         Integer option = 9;
-        
+
         do {
 
             showMenu();
@@ -27,15 +28,17 @@ public class FinalProg2 {
                 option = sc.nextInt();
             } catch (InputMismatchException e) {
                 System.out.println("Tipo de dato ingresado no es el esperado...");
+                sc.next(); // parece que al entrar en el catch la variable de tipo Scanner no borra su valor, como ve que ya "tiene valor" continua usando el valor ya ingresado y vuelve a provocar el InputMismatchException y provoca un bucle
             }
 
             if (option != 0) {
-                doSwitch(option);
+                doSwitch(option, libreria);
             }
+            System.out.println(option);
 
         } while (option != 0);
 
-        System.out.println("\nSaliste del programa...");
+        System.out.println("\nSaliste del programa...\n");
     }
 
     // METHODS
@@ -50,14 +53,17 @@ public class FinalProg2 {
                 + "\n0: SALIR\n");
     }
 
-    private static void doSwitch(Integer option) {
+    private static void doSwitch(Integer option, Libreria libreria) {
 
         switch (option) {
             case 1:
+                LibreriaService.agregarLibros(libreria);
                 break;
             case 2:
+                LibreriaService.agregarCliente(libreria);
                 break;
             case 3:
+                LibreriaService.venderLibro(libreria);
                 break;
             case 4:
                 break;

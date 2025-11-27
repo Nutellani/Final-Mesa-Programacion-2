@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Libreria {
 
     private ArrayList<Libro> listaLibros = new ArrayList<>();
-    private ArrayList<Cliente> listaClientes = new ArrayList<>();
+    private ArrayList<Cliente> listaClientes = new ArrayList<>(); //
 
     public Libreria() {
     }
