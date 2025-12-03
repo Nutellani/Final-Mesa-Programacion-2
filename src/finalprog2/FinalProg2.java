@@ -16,7 +16,7 @@ public class FinalProg2 {
         libreria.agregarLibro(libro1);
         anaLopez.agregarCompra(libro1);
         libro1.decrementarStock();
-        
+
         Integer option = 9;
 
         do {
@@ -34,7 +34,6 @@ public class FinalProg2 {
             if (option != 0) {
                 doSwitch(option, libreria);
             }
-            System.out.println(option);
 
         } while (option != 0);
 
@@ -66,10 +65,14 @@ public class FinalProg2 {
                 LibreriaService.venderLibro(libreria);
                 break;
             case 4:
+                LibreriaService.buscarLibroComprado(libreria);
                 break;
             case 5:
+                LibreriaService.buscarCompradoresPorLibro(libreria);
                 break;
             case 6:
+                int aux = 0;
+                LibreriaService.listarClientesYSusCompras(libreria, aux);
                 break;
             default:
                 System.out.println("No hiciste nada lel..\n");
